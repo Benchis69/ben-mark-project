@@ -185,6 +185,19 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 			vars->active_input->len = SDL_strlen(vars->active_input->text);
 		} break;
         case SDL_EVENT_KEY_DOWN: {
+        	if (vars->active_input == NULL) {break;}
+
+        	if (event->key.key == SDLK_BACKSPACE) {
+        		Text_Input *in = vars->active_input;
+        		if (in->len > 0) {
+        			in->len--;
+        			while (in->len > 0 && (in->text[in->len] & 0xC0) == 0x80) {
+        				in->text[in->len] = '\0';
+        			}
+        		}
+        	}
+        	if (event->key.key == SDLK_RETURN || event->key.key == SDLK_KP_ENTER) {}
+
             vars->current_event = event;
         } break;
 	}
@@ -227,7 +240,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 			return SDL_APP_SUCCESS;
 		} break;
 		case NEW_GAME: {
-			vars->screen_state = load_create_new_game(vars->renderer, vars->window, &vars->create_new_game, vars->font.font, &vars->left_click);
+			vars->screen_state = load_create_new_game(vars->renderer, vars->window, &vars->create_new_game, vars->font.font, &vars->left_click, &vars->active_input);
 		} break;
         case GAME_RUNNING: {
             vars->screen_state = load_game_window(vars->renderer, vars->window, &vars->game_window, vars->font.font, vars->header_font.font,  &vars->left_click, vars->current_event);
