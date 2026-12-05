@@ -131,6 +131,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
     vars->settings_menu.vol_slider.color = (SDL_Color) {30, 50, 50, 255};
 	vars->create_new_game = (Create_New_Game) {0};
     vars->game_window = (Game_Window) {0};
+    vars->game_window.player = (SDL_FRect) {10, 10, 100, 100};
 
 	vars->screen_state = START;
 	vars->active_input = nullptr;
