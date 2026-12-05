@@ -5,10 +5,10 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
-#include "./src/load-image.h"
-#include "./src/start-screen.h"
-#include "./src/load-menu.h"
-#include "./src/settings-menu.h"
+#include "src/ppm-to-texture.h"
+#include "src/start-screen.h"
+#include "src/load-menu.h"
+#include "src/settings-menu.h"
 
 
 typedef struct {

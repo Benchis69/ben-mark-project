@@ -1,11 +1,12 @@
-#include "../start-screen/start-screen.h"
+#include "start-screen.h"
 #include "load-menu.h"
+#include "ppm-to-texture.h"
+#include "layout.h"
+#include "start-screen.h"
+
+#include <stdlib.h>
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
-#include "../ppm-to-texture/ppm-to-texture.h"
-#include <stdlib.h>
-#include "../layout/layout.h"
-#include "../start-screen/start-screen.h"
 
 
 

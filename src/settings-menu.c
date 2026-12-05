@@ -1,7 +1,7 @@
 #include "settings-menu.h"
-#include "../ppm-to-texture/ppm-to-texture.h"
-#include "../layout/layout.h"
-#include "../mouse-click-logic/mouse-click-logic.h"
+#include "ppm-to-texture.h"
+#include "layout.h"
+#include "mouse-click-logic.h"
 
 
 #include <SDL3/SDL.h>
