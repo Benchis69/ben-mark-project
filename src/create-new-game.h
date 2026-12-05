@@ -6,6 +6,7 @@
 #include "layout.h"
 #include "start-screen.h"
 #include "mouse-click-logic.h"
+#include "text-input.h"
 
 typedef enum {
     EASY,
@@ -30,7 +31,7 @@ typedef enum {
 typedef struct {
     SDL_Texture *background;
     SDL_FRect rect;
-    char *player_name;
+    Text_Input name_input;
     Difficulty difficulty;
     Nation player_nation;
     Button next_button;

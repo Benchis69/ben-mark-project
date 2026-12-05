@@ -10,7 +10,7 @@ find_package(SDL3_ttf REQUIRED)
 
 add_executable(main
     main.c
-    src/load-image.c
+    src/ppm-to-texture.c
     src/start-screen.c
         src/load-menu.c
         src/load-menu.h
@@ -21,6 +21,9 @@ add_executable(main
         src/layout.c
         src/create-new-game.c
         src/create-new-game.h
+        src/text-input.h
+        src/text-input.h
+        src/text-input.h
 )
 
 target_compile_options(main PRIVATE -Wall -Wextra)

@@ -9,6 +9,7 @@
 #include "src/start-screen.h"
 #include "src/load-menu.h"
 #include "src/settings-menu.h"
+#include "src/text-input.h"
 
 
 typedef struct {
@@ -22,11 +23,6 @@ typedef struct {
 	Uint32 wav_data_len;
 	char *file_path;
 } Music;
-
-typedef struct {
-	char text[32];
-	size_t len;
-} Text_Input;
 
 typedef struct {
 	SDL_Window *window;
