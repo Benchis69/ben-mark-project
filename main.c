@@ -30,7 +30,7 @@ typedef struct {
 	SDL_Window *window;
 	SDL_Renderer *renderer;
 
-    SDL_Event *current_event;
+    SDL_Event current_event;
 
 	Start_Screen start_screen;
 	Load_Menu load_menu;
@@ -122,7 +122,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	vars->window = window;
 	vars->renderer = renderer;
 
-    vars->current_event = NULL;
+    //vars->current_event = NULL;
 
 	vars->start_screen = (Start_Screen) {0};
 	vars->load_menu = (Load_Menu) {0};
@@ -131,7 +131,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
     vars->settings_menu.vol_slider.color = (SDL_Color) {30, 50, 50, 255};
 	vars->create_new_game = (Create_New_Game) {0};
     vars->game_window = (Game_Window) {0};
-    vars->game_window.player = (SDL_FRect) {10, 10, 100, 100};
+	vars->game_window.player = (SDL_FRect) {10, 10, 100, 100};
 
 	vars->screen_state = START;
 	vars->active_input = nullptr;
@@ -186,19 +186,22 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 			vars->active_input->len = SDL_strlen(vars->active_input->text);
 		} break;
         case SDL_EVENT_KEY_DOWN: {
+        	vars->current_event = *event;
         	if (vars->active_input == NULL) {break;}
 
         	if (event->key.key == SDLK_BACKSPACE) {
+
         		Text_Input *in = vars->active_input;
         		if (in->len > 0) {
         			in->len--;
-        			while (in->len > 0 && (in->text[in->len] & 0xC0) == 0x80) { in->len--; }
+        			while (in->len > 0 && (in->text[in->len] & 0xC0) == 0x80) {in->len--;}
         			in->text[in->len] = '\0';
 
+        		}
         	}
         	if (event->key.key == SDLK_RETURN || event->key.key == SDLK_KP_ENTER) {}
 
-            vars->current_event = event;
+
         } break;
 	}
 	return SDL_APP_CONTINUE;
@@ -243,7 +246,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 			vars->screen_state = load_create_new_game(vars->renderer, vars->window, &vars->create_new_game, vars->font.font, &vars->left_click, &vars->active_input);
 		} break;
         case GAME_RUNNING: {
-            vars->screen_state = load_game_window(vars->renderer, vars->window, &vars->game_window, vars->font.font, vars->header_font.font,  &vars->left_click, vars->current_event);
+            vars->screen_state = load_game_window(vars->renderer, vars->window, &vars->game_window, vars->font.font, vars->header_font.font,  &vars->left_click, &vars->current_event);
         } break;
 		case ERROR: {
 			return SDL_APP_CONTINUE;

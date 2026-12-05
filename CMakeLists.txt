@@ -24,6 +24,7 @@ add_executable(main
         src/text-input.h
         src/text-input.h
         src/text-input.h
+        src/game-window.c
 )
 
 target_compile_options(main PRIVATE -Wall -Wextra)

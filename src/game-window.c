@@ -44,7 +44,6 @@ Screen_State load_game_window(SDL_Renderer *renderer, SDL_Window *window, Game_W
     SDL_GetWindowSize(window, &sw, &sh);
 
     game_window->esc_menu = layout_anchor(bck_rect, ANCHOR_CENTER, sw/3, 2*sw/3, 0, 0);
-    game_window->player = (SDL_FRect) {100, 100, 100, 100};
 
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     if (event) {
