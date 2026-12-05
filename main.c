@@ -247,6 +247,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 		} break;
         case GAME_RUNNING: {
             vars->screen_state = load_game_window(vars->renderer, vars->window, &vars->game_window, vars->font.font, vars->header_font.font,  &vars->left_click, &vars->current_event);
+            vars->current_event = (SDL_Event) {0};
         } break;
 		case ERROR: {
 			return SDL_APP_CONTINUE;
