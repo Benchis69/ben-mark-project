@@ -44,7 +44,7 @@ typedef struct {
 
 } Create_New_Game;
 
-
+Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Create_New_Game *create_new_game, TTF_Font *font, bool *left_click);
 
 
 #endif //BEN_MARK_PROJECT_CREATE_NEW_GAME_H

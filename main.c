@@ -10,6 +10,7 @@
 #include "src/load-menu.h"
 #include "src/settings-menu.h"
 #include "src/text-input.h"
+#include "src/create-new-game.h"
 
 
 typedef struct {
@@ -31,6 +32,7 @@ typedef struct {
 	Start_Screen start_screen;
 	Load_Menu load_menu;
 	Settings_Menu settings_menu;
+	Create_New_Game create_new_game;
 
 	Font font;
     Font header_font;
@@ -116,6 +118,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	vars->window = window;
 	vars->renderer = renderer;
 
+	vars->create_new_game = (Create_New_Game) {0};
 	vars->start_screen = (Start_Screen) {0};
 	vars->load_menu = (Load_Menu) {0};
 	vars->settings_menu = (Settings_Menu) {0};
@@ -216,7 +219,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 			return SDL_APP_SUCCESS;
 		} break;
 		case NEW_GAME: {
-			//TODO
+			vars->screen_state = load_create_new_game(vars->renderer, vars->window, &vars->create_new_game, vars->font.font, &vars->left_click);
 		} break;
 		case ERROR: {
 			return SDL_APP_CONTINUE;

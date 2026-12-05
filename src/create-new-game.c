@@ -47,7 +47,7 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
     SDL_FRect previous_button_rect = layout_anchor(bound, ANCHOR_BOTTOM_LEFT, sw/7, sh/9, 0, 0);
     SDL_FRect next_button_rect = layout_anchor(bound, ANCHOR_BOTTOM_RIGHT, sw/7, sh/9, 0, 0);
 
-    create_new_game->previous_button = (Button) {previous_button_rect.x, previous_button_rect.y, previous_button_rect.w, previous_button_rect.h};
+    create_new_game->previous_button = (Button) {previous_button_rect.x, previous_button_rect.y, previous_button_rect.w, previous_button_rect.h, create_new_game->previous_button.color, create_new_game->previous_button.text_color, create_new_game->previous_button.text};
     
     if (checkMouse(create_new_game->previous_button.x, create_new_game->previous_button.y, create_new_game->previous_button.w, create_new_game->previous_button.h)) {
         create_new_game->previous_button.color = button_hover_color;
@@ -58,7 +58,9 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
         }
     }
 
-    create_new_game->next_button = (Button) {next_button_rect.x, next_button_rect.y, next_button_rect.w, next_button_rect.h};
+
+
+    create_new_game->next_button = (Button) {next_button_rect.x, next_button_rect.y, next_button_rect.w, next_button_rect.h, create_new_game->next_button.color, create_new_game->next_button.text_color, create_new_game->next_button.text};
     
     if (checkMouse(create_new_game->next_button.x, create_new_game->next_button.y, create_new_game->next_button.w, create_new_game->next_button.h)) {
         create_new_game->next_button.color = button_hover_color;
@@ -68,9 +70,8 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
             create_new_game->state = ENTER_NATION;
         }
     }
+    return NEW_GAME;
     
 }
 
-static Create_New_Game enter_text(SDL_Window *window, Create_New_Game *create_new_game) {
-
-}
+//static Create_New_Game enter_text(SDL_Window *window, Create_New_Game *create_new_game) {}
