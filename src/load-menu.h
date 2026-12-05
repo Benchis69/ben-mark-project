@@ -14,7 +14,7 @@ typedef struct {
     Button create_new_button;
     SDL_Texture *background;
     SDL_Color menu_color;
-    SDL_Color button_color;
+
 
 } Load_Menu;
 

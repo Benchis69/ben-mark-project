@@ -19,6 +19,8 @@ add_executable(main
         src/layout.c
         src/layout.h
         src/layout.c
+        src/create-new-game.c
+        src/create-new-game.h
 )
 
 target_compile_options(main PRIVATE -Wall -Wextra)

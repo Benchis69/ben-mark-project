@@ -1,0 +1,49 @@
+#ifndef BEN_MARK_PROJECT_CREATE_NEW_GAME_H
+#define BEN_MARK_PROJECT_CREATE_NEW_GAME_H
+#include <SDL3/SDL.h>
+#include <stdlib.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#include "layout.h"
+#include "start-screen.h"
+#include "mouse-click-logic.h"
+
+typedef enum {
+    EASY,
+    STANDARD,
+    HARD
+} Difficulty;
+
+typedef enum {
+    ENGLAND,
+    VIKINGS,
+    NETHERLANDS,
+    SPAIN,
+    OTTOMAN
+} Nation;
+
+typedef enum {
+    ENTER_NAME,
+    ENTER_NATION,
+    ENTER_DIFFICULTY
+} Create_Game_State;
+
+typedef struct {
+    SDL_Texture *background;
+    SDL_FRect rect;
+    char *player_name;
+    Difficulty difficulty;
+    Nation player_nation;
+    Button next_button;
+    Button previous_button;
+    SDL_Color button_color;
+    SDL_Color menu_color;
+    SDL_Color text_color;
+    Create_Game_State state;
+
+
+} Create_New_Game;
+
+
+
+
+#endif //BEN_MARK_PROJECT_CREATE_NEW_GAME_H
