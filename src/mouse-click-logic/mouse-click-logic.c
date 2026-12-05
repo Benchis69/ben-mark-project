@@ -1,4 +1,4 @@
-#include <SDL3/SDL.h>
+#include "mouse-click-logic.h"
 
 bool checkMouse(float x, float y, float w, float h){
     float mouse_x;

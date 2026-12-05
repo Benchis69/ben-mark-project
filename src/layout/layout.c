@@ -2,8 +2,8 @@
 #include <SDL3/SDL.h>
 #include <stdlib.h>
 #include <SDL3_ttf/SDL_ttf.h>
-#include "start-screen.h"
-#include "load-menu.h"
+#include "../start-screen/start-screen.h"
+#include "../load-menu/load-menu.h"
 #include <stdio.h>
 
 //For Anchoring Rectangles to certain positions (see layout.h)

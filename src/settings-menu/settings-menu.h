@@ -2,7 +2,8 @@
 #define SETTINGS_MENU_H
 
 #include <SDL3/SDL.h>
-#include "start-screen.h"
+
+#include "../start-screen/start-screen.h"
 
 #define SETTINGS_BUTTONS_AMOUNT 5
 

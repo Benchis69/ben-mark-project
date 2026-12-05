@@ -1,8 +1,8 @@
 #include "start-screen.h"
-#include "load-image.h"
-#include "mouse-click-logic.h"
-#include "layout.h"
-#include "start-screen.h"
+#include "../ppm-to-texture/ppm-to-texture.h"
+#include "../mouse-click-logic/mouse-click-logic.h"
+#include "../layout/layout.h"
+#include "../start-screen/start-screen.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
