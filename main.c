@@ -11,6 +11,7 @@
 #include "src/settings-menu.h"
 #include "src/text-input.h"
 #include "src/create-new-game.h"
+#include "src/game-window.h"
 
 
 typedef struct {
@@ -29,10 +30,13 @@ typedef struct {
 	SDL_Window *window;
 	SDL_Renderer *renderer;
 
+    SDL_Event *current_event;
+
 	Start_Screen start_screen;
 	Load_Menu load_menu;
 	Settings_Menu settings_menu;
 	Create_New_Game create_new_game;
+    Game_Window game_window;
 
 	Font font;
     Font header_font;
@@ -118,22 +122,21 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	vars->window = window;
 	vars->renderer = renderer;
 
-	vars->create_new_game = (Create_New_Game) {0};
+    vars->current_event = NULL;
+
 	vars->start_screen = (Start_Screen) {0};
 	vars->load_menu = (Load_Menu) {0};
 	vars->settings_menu = (Settings_Menu) {0};
     vars->settings_menu.vol_slider.value = 0.5f;
     vars->settings_menu.vol_slider.color = (SDL_Color) {30, 50, 50, 255};
+	vars->create_new_game = (Create_New_Game) {0};
+    vars->game_window = (Game_Window) {0};
+
 	vars->screen_state = START;
 	vars->active_input = nullptr;
 
-
 	if (!load_font_from_file(&vars->font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 20)) return SDL_APP_FAILURE;
 	if (!load_font_from_file(&vars->header_font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 40)) return SDL_APP_FAILURE;
-
-
-
-	SDL_StartTextInput(vars->window);
 
 	vars->left_click = false;
 	vars->right_click = false;
@@ -146,6 +149,8 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	}
 
 	SDL_ResumeAudioStreamDevice(vars->stream);
+
+	SDL_StartTextInput(vars->window);
 
 	SDL_SetRenderLogicalPresentation(renderer, 1600, 900, SDL_LOGICAL_PRESENTATION_LETTERBOX);
 
@@ -179,6 +184,9 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 			SDL_strlcat(vars->active_input->text, event->text.text,32);
 			vars->active_input->len = SDL_strlen(vars->active_input->text);
 		} break;
+        case SDL_EVENT_KEY_DOWN: {
+            vars->current_event = event;
+        } break;
 	}
 	return SDL_APP_CONTINUE;
 }
@@ -221,6 +229,9 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 		case NEW_GAME: {
 			vars->screen_state = load_create_new_game(vars->renderer, vars->window, &vars->create_new_game, vars->font.font, &vars->left_click);
 		} break;
+        case GAME_RUNNING: {
+            vars->screen_state = load_game_window(vars->renderer, vars->window, &vars->game_window, vars->font.font, vars->header_font.font,  &vars->left_click, vars->current_event);
+        } break;
 		case ERROR: {
 			return SDL_APP_CONTINUE;
 		} break;
@@ -240,6 +251,7 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result) {
 		free_start_screen(&vars->start_screen);
 		free_load_menu(&vars->load_menu);
 		free_settings_menu(&vars->settings_menu);
+        free_game_window(&vars->game_window);
 		free(vars);
 	}
 }

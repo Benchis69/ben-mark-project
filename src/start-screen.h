@@ -31,7 +31,8 @@ typedef enum {
 	SETTINGS,
 	QUIT,
 	NEW_GAME,
-	ERROR
+	ERROR,
+    GAME_RUNNING
 }Screen_State;
 
 Screen_State load_start_screen(SDL_Window *window, SDL_Renderer *renderer, TTF_Font *font, Start_Screen *start_screen, bool *left_click);
