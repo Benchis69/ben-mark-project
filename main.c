@@ -51,24 +51,22 @@ typedef struct {
 
 } Variables;
 
-bool load_font_from_file(void *appstate, char *file_path, int size) {
-
-	Variables *vars = (Variables *) appstate;
+bool load_font_from_file(Font *font, char *file_path, int size) {
 
 	int w1, w2, h;
 
-	vars->font.font = TTF_OpenFont(file_path, size);
-	if (!vars->font.font) {
+	font->font = TTF_OpenFont(file_path, size);
+	if (!font->font) {
 		SDL_Log("Could not load font: %s\n", SDL_GetError());
-	return false;
+		return false;
 	}
 
 	// Get values for char ">" (only for monospace fonts)
-	TTF_GetStringSize(vars->font.font, ">", 0, &w1, &h);
-	TTF_GetStringSize(vars->font.font, ">>", 0, &w2, &h);
+	TTF_GetStringSize(font->font, ">", 0, &w1, &h);
+	TTF_GetStringSize(font->font, ">>", 0, &w2, &h);
 
-	vars->font.char_w = w2 - w1;
-	vars->font.char_h = h;
+	font->char_w = w2 - w1;
+	font->char_h = h;
 
 	return true;
 }
@@ -128,6 +126,8 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
     vars->settings_menu.vol_slider.value = 0.5f;
     vars->settings_menu.vol_slider.color = (SDL_Color) {30, 50, 50, 255};
 	vars->screen_state = START;
+	vars->active_input = nullptr;
+
 
 	if (!load_font_from_file(&vars->font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 20)) return SDL_APP_FAILURE;
 	if (!load_font_from_file(&vars->header_font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 40)) return SDL_APP_FAILURE;
@@ -135,8 +135,6 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 
 
 	SDL_StartTextInput(vars->window);
-
-	if (!load_font_from_file(vars, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 20)) return SDL_APP_FAILURE;
 
 	vars->left_click = false;
 	vars->right_click = false;
