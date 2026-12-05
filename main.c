@@ -191,10 +191,9 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
         		Text_Input *in = vars->active_input;
         		if (in->len > 0) {
         			in->len--;
-        			while (in->len > 0 && (in->text[in->len] & 0xC0) == 0x80) {
-        				in->text[in->len] = '\0';
-        			}
-        		}
+        			while (in->len > 0 && (in->text[in->len] & 0xC0) == 0x80) { in->len--; }
+        			in->text[in->len] = '\0';
+
         	}
         	if (event->key.key == SDLK_RETURN || event->key.key == SDLK_KP_ENTER) {}
 
