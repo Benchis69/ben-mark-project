@@ -132,12 +132,13 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	vars->create_new_game = (Create_New_Game) {0};
     vars->game_window = (Game_Window) {0};
 	vars->game_window.player = (SDL_FRect) {10, 10, 10, 10};
+    vars->game_window.escape = false;
 
 	vars->screen_state = START;
 	vars->active_input = nullptr;
 
 	if (!load_font_from_file(&vars->font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 20)) return SDL_APP_FAILURE;
-	if (!load_font_from_file(&vars->header_font, "./fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf", 40)) return SDL_APP_FAILURE;
+	if (!load_font_from_file(&vars->header_font, "./fonts/Roboto_Mono/static/RobotoMono-Bold.ttf", 40)) return SDL_APP_FAILURE;
 
 	vars->left_click = false;
 	vars->right_click = false;
@@ -164,7 +165,6 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
 	Variables *vars	= (Variables *) appstate;
 	vars->left_click = false;
-
 
 	switch(event->type) {
 
