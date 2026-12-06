@@ -7,8 +7,8 @@
 #include "create-new-game.h"
 #include "ppm-to-texture.h"
 
-static const char* nation_names[NATION_COUNT] = {"Great Britain", "China", "Netherlands", "Spain", "Ottoman Empire"};
-static const char* difficulty_names[DIFFICULTY_COUNT] = {"Easy", "Medium", "Hard"};
+static char* nation_names[NATION_COUNT] = {"Great Britain", "China", "Netherlands", "Spain", "Ottoman Empire"};
+static char* difficulty_names[DIFFICULTY_COUNT] = {"Easy", "Medium", "Hard"};
 
 Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Create_New_Game *create_new_game, TTF_Font *font, bool *left_click, Text_Input **active_input) {
     
