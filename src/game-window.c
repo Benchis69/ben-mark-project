@@ -53,16 +53,24 @@ Screen_State load_game_window(SDL_Renderer *renderer, SDL_Window *window, Game_W
                     render_esc_menu(renderer, game_window->esc_menu, game_window->esc_menu_color);
                 } break;
                 case SDLK_W: {
-                    game_window->player.y -= 5;
+                    if (game_window->player.y >= 15) {
+                        game_window->player.y -= 15;
+                    }
                 } break;
                 case SDLK_A: {
-                    game_window->player.x -= 5;
+                    if (game_window->player.x >= 15) {
+                        game_window->player.x -= 15;
+                    }
                 } break;
                 case SDLK_S: {
-                    game_window->player.y += 5;
+                    if (game_window->player.y <= sh - 15 - game_window->player.h) {
+                        game_window->player.y += 15;
+                    }
                 } break;
                 case SDLK_D: {
-                    game_window->player.x += 5;
+                    if (game_window->player.x <= sw - 15 - game_window->player.w) {
+                        game_window->player.x += 15;
+                    }
                 } break;
             }
         }

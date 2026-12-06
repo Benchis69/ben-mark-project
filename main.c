@@ -131,7 +131,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
     vars->settings_menu.vol_slider.color = (SDL_Color) {30, 50, 50, 255};
 	vars->create_new_game = (Create_New_Game) {0};
     vars->game_window = (Game_Window) {0};
-	vars->game_window.player = (SDL_FRect) {10, 10, 100, 100};
+	vars->game_window.player = (SDL_FRect) {10, 10, 10, 10};
 
 	vars->screen_state = START;
 	vars->active_input = nullptr;
@@ -142,7 +142,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv) {
 	vars->left_click = false;
 	vars->right_click = false;
 
-	if(!init_music(vars, "./music/start_screen_music.wav", spec)) return SDL_APP_FAILURE; 
+	if(!init_music(vars, "./music/background-music.wav", spec)) return SDL_APP_FAILURE; 
 	vars->stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, NULL, NULL);
 	if (!vars->stream) {
 		SDL_Log("Could not create audio stream: %s", SDL_GetError());

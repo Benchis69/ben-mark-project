@@ -103,7 +103,7 @@ Screen_State load_start_screen(SDL_Window *window, SDL_Renderer *renderer, TTF_F
 		start_screen->quit_button.text_color = text_hover_color;
 		if (*left_click) {
 			*left_click = false;
-			return GAME_RUNNING;
+			return QUIT;
 		}
 	}
 	
