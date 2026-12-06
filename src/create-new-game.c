@@ -93,7 +93,7 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
             render_text(renderer, font, create_new_game->name_input.text, input_rect.x + pad, input_rect.y + (input_rect.h - th) / 2.0f, create_new_game->text_color, 1.0f);
         } break;
         case ENTER_NATION: {
-            for (int i = 0; i < NATION_COUNT; i++) {
+            for (size_t i = 0; i < NATION_COUNT; i++) {
                 float gap = sh/10;
                 float margin = gap + i * field_h;
                 SDL_FRect current_nation_rect = layout_anchor(create_new_game->rect, ANCHOR_CENTER_TOP, field_w, field_h, 0, margin);
@@ -116,7 +116,7 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
             }
         } break;
         case ENTER_DIFFICULTY: {
-            for (int i = 0; i < DIFFICULTY_COUNT; i++) {
+            for (size_t i = 0; i < DIFFICULTY_COUNT; i++) {
                 float gap = sh/10;
                 float margin = gap + i * field_h;
                 SDL_FRect current_difficulty_rect = layout_anchor(create_new_game->rect, ANCHOR_CENTER_TOP, field_w, field_h, 0, margin);
