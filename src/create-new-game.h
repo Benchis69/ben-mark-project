@@ -11,15 +11,17 @@
 typedef enum {
     EASY,
     STANDARD,
-    HARD
+    HARD,
+    DIFFICULTY_COUNT
 } Difficulty;
 
 typedef enum {
     ENGLAND,
-    VIKINGS,
+    CHINA,
     NETHERLANDS,
     SPAIN,
-    OTTOMAN
+    OTTOMAN,
+    NATION_COUNT
 } Nation;
 
 typedef enum {
@@ -34,14 +36,15 @@ typedef struct {
     Text_Input name_input;
     Difficulty difficulty;
     Nation player_nation;
+    Difficulty player_difficulty;
     Button next_button;
     Button previous_button;
+    Button nation_buttons[NATION_COUNT];
+    Button difficulty_buttons[DIFFICULTY_COUNT];
     SDL_Color button_color;
     SDL_Color menu_color;
     SDL_Color text_color;
     Create_Game_State state;
-
-
 } Create_New_Game;
 
     Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Create_New_Game *create_new_game, TTF_Font *font, bool *left_click, Text_Input **active_input);

@@ -7,6 +7,9 @@
 #include "create-new-game.h"
 #include "ppm-to-texture.h"
 
+static const char* nation_names[NATION_COUNT] = {"Great Britain", "China", "Netherlands", "Spain", "Ottoman Empire"};
+static const char* difficulty_names[DIFFICULTY_COUNT] = {"Easy", "Medium", "Hard"};
+
 Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Create_New_Game *create_new_game, TTF_Font *font, bool *left_click, Text_Input **active_input) {
     
     if (!create_new_game->background) {
@@ -19,8 +22,10 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
     float w = 0, h = 0;
 
     //Initialize State of the Menu which is ENTER_NAME
-    
-    create_new_game->state = ENTER_NAME;
+    if (create_new_game == NULL) {
+        create_new_game->state = ENTER_NAME;
+    }
+
     
     //Draw Background
 
@@ -76,16 +81,63 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
 
     render_text(renderer, font, title, title_rect.x, title_rect.y, create_new_game->text_color, 1.0f);
 
+    float field_w = create_new_game->rect.w * 0.8f;
+    float field_h = th + 2 * sh/50;
+
     switch (create_new_game->state) {
         case ENTER_NAME: {
             *active_input = &create_new_game->name_input;
-            float field_w = create_new_game->rect.w * 0.8f;
-            float field_h = th + 2 * sh/50;
             SDL_FRect input_rect = layout_anchor(create_new_game->rect, ANCHOR_CENTER, field_w, field_h, 0, 0);
             SDL_RenderFillRect(renderer, &input_rect);
             float pad = sh/50;
             render_text(renderer, font, create_new_game->name_input.text, input_rect.x + pad, input_rect.y + (input_rect.h - th) / 2.0f, create_new_game->text_color, 1.0f);
         } break;
+        case ENTER_NATION: {
+            for (int i = 0; i < NATION_COUNT; i++) {
+                float gap = sh/10;
+                float margin = gap + i * field_h;
+                SDL_FRect current_nation_rect = layout_anchor(create_new_game->rect, ANCHOR_CENTER_TOP, field_w, field_h, 0, margin);
+                SDL_Color nation_button_color = create_new_game->button_color;
+                SDL_Color nation_text_color = create_new_game->text_color;
+                if (create_new_game->player_nation == i) {
+                    nation_button_color = button_hover_color;
+                    nation_text_color = text_hover_color;
+                }
+                create_new_game->nation_buttons[i] = (Button) {current_nation_rect.x, current_nation_rect.y, current_nation_rect.w, current_nation_rect.h, nation_button_color, nation_text_color, nation_names[i]};
+                if (checkMouse(current_nation_rect.x, current_nation_rect.y, current_nation_rect.w, current_nation_rect.h)) {
+                    create_new_game->nation_buttons[i].color = button_hover_color;
+                    create_new_game->nation_buttons[i].text_color = text_hover_color;
+                    if (*left_click) {
+                        create_new_game->player_nation = i;
+                        *left_click = false;
+                    }
+                }
+                render_button(renderer, create_new_game->nation_buttons[i], font);
+            }
+        } break;
+        case ENTER_DIFFICULTY: {
+            for (int i = 0; i < DIFFICULTY_COUNT; i++) {
+                float gap = sh/10;
+                float margin = gap + i * field_h;
+                SDL_FRect current_difficulty_rect = layout_anchor(create_new_game->rect, ANCHOR_CENTER_TOP, field_w, field_h, 0, margin);
+                SDL_Color difficulty_button_color = create_new_game->button_color;
+                SDL_Color difficulty_text_color = create_new_game->text_color;
+                if (create_new_game->player_difficulty == i) {
+                    difficulty_button_color = button_hover_color;
+                    difficulty_text_color = text_hover_color;
+                }
+                create_new_game->difficulty_buttons[i] = (Button) {current_difficulty_rect.x, current_difficulty_rect.y, current_difficulty_rect.w, current_difficulty_rect.h, difficulty_button_color, difficulty_text_color, difficulty_names[i]};
+                if (checkMouse(current_difficulty_rect.x, current_difficulty_rect.y, current_difficulty_rect.w, current_difficulty_rect.h)) {
+                    create_new_game->difficulty_buttons[i].color = button_hover_color;
+                    create_new_game->difficulty_buttons[i].text_color = text_hover_color;
+                    if (*left_click) {
+                        create_new_game->player_difficulty = i;
+                        *left_click = false;
+                    }
+                }
+                render_button(renderer, create_new_game->difficulty_buttons[i], font);
+            }
+        }
     }
 
     create_new_game->previous_button = (Button) {previous_button_rect.x, previous_button_rect.y, previous_button_rect.w, previous_button_rect.h, create_new_game->button_color, create_new_game->text_color, "Previous"};
@@ -96,7 +148,17 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
         if (*left_click) {
             *left_click = false;
             *active_input = nullptr;
-            return PLAY;
+            switch (create_new_game->state) {
+                case ENTER_NATION: {
+                    create_new_game->state = ENTER_NAME;
+                } break;
+                case ENTER_DIFFICULTY: {
+                    create_new_game->state = ENTER_NATION;
+                } break;
+                default: {
+                    return PLAY;
+                }
+            }
         }
     }
 
@@ -110,7 +172,17 @@ Screen_State load_create_new_game(SDL_Renderer *renderer, SDL_Window *window, Cr
         if (*left_click) {
             *left_click = false;
             *active_input = nullptr;
-            create_new_game->state = ENTER_NATION;
+            switch (create_new_game->state) {
+                case ENTER_NAME: {
+                    create_new_game->state = ENTER_NATION;
+                } break;
+                case ENTER_NATION: {
+                    create_new_game->state = ENTER_DIFFICULTY;
+                } break;
+                default: {
+                    return GAME_RUNNING;
+                }
+            }
         }
     }
 
